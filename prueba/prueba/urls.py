@@ -7,20 +7,20 @@ Examples:
 Function views
     1. Add an import:  from my_app import views
     2. Add a URL to urlpatterns:  path('', views.home, name='home')
-Class-based views
-    1. Add an import:  from other_app.views import Home
-    2. Add a URL to urlpatterns:  path('', Home.as_view(), name='home')
+Class-based views 
+    1. Add an import:  from other_app.views import Home 
+    2. Add a URL to urlpatterns:  path('', Home.as_view(), name='home') 
 Including another URLconf
     1. Import the include() function: from django.urls import include, path
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
 from django.contrib import admin
 from django.urls import path
-from inicio import views
+from inicio import views as inicio_views   # ← Cambio aquí
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('',views.principal, name="Principal"),
-    path('contacto/',views.contacto, name="Contacto"),
-    path('formulario/',views.formulario, name="Formulario")
+    path('', inicio_views.principal, name="Principal"),
+    path('contacto/', inicio_views.contacto, name="Contacto"),
+    path('formulario/', inicio_views.formulario, name="Formulario"),
 ]
